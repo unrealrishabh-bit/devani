@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Superhero Ebooks</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #07081a; color: #fff; overflow-x: hidden; }
+    body::before { content: ''; position: fixed; inset: 0; z-index: -1;
+      background: radial-gradient(circle at 15% 20%, rgba(255,0,128,.25), transparent 40%),
+                  radial-gradient(circle at 85% 30%, rgba(0,200,255,.25), transparent 40%),
+                  radial-gradient(circle at 50% 90%, rgba(255,210,63,.18), transparent 45%); }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 6%; position: sticky; top: 0; backdrop-filter: blur(12px); background: rgba(7,8,26,.6); z-index: 10; }
+    nav .logo { font-weight: 900; letter-spacing: 1px; font-size: 1.2rem; background: linear-gradient(90deg,#ff2e93,#ffd23f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    nav a.cta { text-decoration: none; color: #07081a; background: #ffd23f; padding: 10px 18px; border-radius: 30px; font-weight: 700; font-size: .9rem; }
+    .hero { text-align: center; padding: 90px 6% 60px; }
+    .hero .tag { display: inline-block; padding: 6px 16px; border: 1px solid rgba(255,255,255,.25); border-radius: 30px; font-size: .8rem; letter-spacing: 2px; color: #9fe8ff; margin-bottom: 22px; }
+    .hero h1 { font-size: clamp(2.4rem, 7vw, 5rem); font-weight: 900; line-height: 1.05; }
+    .hero h1 span { background: linear-gradient(90deg,#00d4ff,#ff2e93,#ffd23f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { max-width: 560px; margin: 22px auto 34px; color: #b9bde0; font-size: 1.1rem; line-height: 1.6; }
+    .hero a.big { display: inline-block; text-decoration: none; color: #07081a; background: linear-gradient(90deg,#ffd23f,#ff8a00); padding: 16px 38px; border-radius: 40px; font-weight: 800; font-size: 1.05rem; box-shadow: 0 0 30px rgba(255,170,0,.55); transition: transform .25s, box-shadow .25s; }
+    .hero a.big:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 0 50px rgba(255,170,0,.85); }
+    .perks { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; padding: 0 6% 50px; }
+    .perks div { padding: 10px 20px; border-radius: 30px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); font-size: .9rem; color: #d6d9f5; }
+    h2.section { text-align: center; font-size: 2rem; margin: 20px 0 30px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 26px; padding: 10px 6% 80px; max-width: 1200px; margin: 0 auto; }
+    .card { position: relative; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; backdrop-filter: blur(10px); transition: transform .3s, box-shadow .3s, border-color .3s; }
+    .card:hover { transform: translateY(-10px) rotate(-.6deg); border-color: #ff2e93; box-shadow: 0 20px 50px rgba(255,46,147,.35); }
+    .cover { height: 220px; border-radius: 14px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; font-size: 1.7rem; font-weight: 900; color: #07081a; margin-bottom: 16px; }
+    .c1 { background: linear-gradient(135deg,#00d4ff,#7b2ff7); color: #fff; }
+    .c2 { background: linear-gradient(135deg,#ff2e93,#ff8a00); }
+    .c3 { background: linear-gradient(135deg,#ffd23f,#ff5e62); }
+    .c4 { background: linear-gradient(135deg,#43e97b,#38f9d7); }
+    .c5 { background: linear-gradient(135deg,#a18cd1,#fbc2eb); }
+    .c6 { background: linear-gradient(135deg,#f6d365,#fda085); }
+    .c7 { background: linear-gradient(135deg,#667eea,#764ba2); color: #fff; }
+    .badge { position: absolute; top: 28px; left: 28px; background: #ff2e93; color: #fff; font-size: .7rem; font-weight: 800; padding: 5px 12px; border-radius: 20px; letter-spacing: 1px; }
+    .card h3 { font-size: 1.3rem; margin-bottom: 6px; }
+    .card p { color: #b9bde0; font-size: .95rem; line-height: 1.5; flex: 1; }
+    .row { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+    .price { font-size: 1.6rem; font-weight: 900; color: #ffd23f; }
+    .buy { text-decoration: none; background: linear-gradient(90deg,#00d4ff,#7b2ff7); color: #fff; padding: 12px 24px; border-radius: 30px; font-weight: 800; transition: transform .2s, box-shadow .2s; }
+    .buy:hover { transform: scale(1.08); box-shadow: 0 0 25px rgba(0,212,255,.7); }
+    .soon { opacity: .85; }
+    footer { text-align: center; padding: 40px 6%; color: #8a8fb8; font-size: .85rem; border-top: 1px solid rgba(255,255,255,.08); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">SUPERHERO EBOOKS</div>
+    <a class="cta" href="#books">Shop now</a>
+  </nav>
+
+  <section class="hero">
+    <div class="tag">NEW SUPERHERO STORIES</div>
+    <h1>Read the stories of <span>heroes</span> you have never met</h1>
+    <p>Pay once. Get your PDF instantly. Read it on your phone, anywhere.</p>
+    <a class="big" href="#books">Browse the books</a>
+  </section>
+
+  <div class="perks">
+    <div>Instant PDF</div>
+    <div>Safe payment by Razorpay</div>
+    <div>Starts at just ₹50</div>
+  </div>
+
+  <h2 class="section" id="books">Choose your hero</h2>
+
+  <main class="grid">
+
+    <div class="card">
+      <span class="badge">NEW</span>
+      <div class="cover c1">Dhvani</div>
+      <h3>Dhvani</h3>
+      <p>Issue 01: The Boy Who Heard Tomorrow. A Mumbai boy who can hear the future.</p>
+      <div class="row">
+        <div class="price">₹50</div>
+        <a class="buy" href="https://razorpay.me/@rishabhvyas5926">Buy now</a>
+      </div>
+    </div>
+
+    <div class="card soon">
+      <div class="cover c2">Book 2</div>
+      <h3>Book 2 title</h3>
+      <p>One-line story goes here.</p>
+      <div class="row">
+        <div class="price">₹00</div>
+        <a class="buy" href="PASTE_RAZORPAY_LINK_HERE">Buy now</a>
+      </div>
+    </div>
+
+    <div class="card soon">
+      <div class="cover c3">Book 3</div>
+      <h3>Book 3 title</h3>
+      <p>One-line story goes here.</p>
+      <div class="row">
+        <div class="price">₹00</div>
+        <a class="buy" href="PASTE_RAZORPAY_LINK_HERE">Buy now</a>
+      </div>
+    </div>
+
+    <div class="card soon">
+      <div class="cover c4">Book 4</div>
+      <h3>Book 4 title</h3>
+      <p>One-line story goes here.</p>
+      <div class="row">
+        <div class="price">₹00</div>
+        <a class="buy" href="PASTE_RAZORPAY_LINK_HERE">Buy now</a>
+      </div>
+    </div>
+
+    <div class="card soon">
+      <div class="cover c5">Book 5</div>
+      <h3>Book 5 title</h3>
+      <p>One-line story goes here.</p>
+      <div class="row">
+        <div class="price">₹00</div>
+        <a class="buy" href="PASTE_RAZORPAY_LINK_HERE">Buy now</a>
+      </div>
+    </div>
+
+    <div class="card soon">
+      <div class="cover c6">Book 6</div>
+      <h3>Book 6 title</h3>
+      <p>One-line story goes here.</p>
+      <div class="row">
+        <div class="price">₹00</div>
+        <a class="buy" href="PASTE_RAZORPAY_LINK_HERE">Buy now</a>
+      </div>
+    </div>
+
+    <div class="card soon">
+      <div class="cover c7">Book 7</div>
+      <h3>Book 7 title</h3>
+      <p>One-line story goes here.</p>
+      <div class="row">
+        <div class="price">₹00</div>
+        <a class="buy" href="PASTE_RAZORPAY_LINK_HERE">Buy now</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>Payments are handled securely by Razorpay. © Superhero Ebooks</footer>
+</body>
+</html>
